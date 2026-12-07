@@ -5,7 +5,23 @@ from i import Request, load_data, exhaustive_search, is_feasible, display
 from ii import compute_predecessors
 from iii import activitySelector, selectAtMostQ
 from iv import earliest_finish_greedy
-from v import run_counterexample
+
+
+def run_counterexample():
+    """Show that earliest-finish greedy can miss the optimal weighted set."""
+    requests = [
+        Request("A", 1, 2, 10),
+        Request("B", 2, 3, 10),
+        Request("C", 1, 3, 25),
+    ]
+
+    greedy_value, greedy_subset = earliest_finish_greedy(requests)
+    dp_value, dp_subset = run_dp(requests)
+
+    assert greedy_value == 20
+    assert dp_value == 25
+    assert is_feasible(greedy_subset)
+    assert is_feasible(dp_subset)
 
 
 def run_dp(requests):
